@@ -61,9 +61,9 @@
 
 | 合击 | v6 实录 |
 | --- | --- |
-| 炎羽天陨 | [观看实录](../playable/assets/combos/videos/ultimate-phoenix-v6.webm) |
-| 雷海龙裁 | [观看实录](../playable/assets/combos/videos/ultimate-leviathan-v6.webm) |
-| 熔日圣垒 | [观看实录](../playable/assets/combos/videos/ultimate-bastion-v6.webm) |
-| 星泉复苏 | [观看实录](../playable/assets/combos/videos/ultimate-spring-v6.webm) |
-| 蚀月雷刃 | [观看实录](../playable/assets/combos/videos/ultimate-eclipse-v6.webm) |
-| 冥风军势 | [观看实录](../playable/assets/combos/videos/ultimate-legion-v6.webm) |
+| 炎羽天陨 | [观看实录](media/combo-history/ultimate-phoenix-v6.webm) |
+| 雷海龙裁 | [观看实录](media/combo-history/ultimate-leviathan-v6.webm) |
+| 熔日圣垒 | [观看实录](media/combo-history/ultimate-bastion-v6.webm) |
+| 星泉复苏 | [观看实录](media/combo-history/ultimate-spring-v6.webm) |
+| 蚀月雷刃 | [观看实录](media/combo-history/ultimate-eclipse-v6.webm) |
+| 冥风军势 | [观看实录](media/combo-history/ultimate-legion-v6.webm) |

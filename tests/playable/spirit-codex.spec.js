@@ -38,6 +38,22 @@ test('loads the offline battle baseline and renders all characters', async ({ pa
   expect(errors).toEqual([]);
 });
 
+test('town loads character portraits only after opening the evolution tower', async ({ page }) => {
+  const portraits = new Set();
+  page.on('request', request => {
+    if (request.url().includes('/assets/characters/')) portraits.add(request.url());
+  });
+  const errors = await loadGame(page);
+  await page.getByRole('button', { name: /进\s*入\s*城\s*镇/ }).click();
+  await expect(page.locator('#town-progression-summary')).toContainText('图谱 Lv.1');
+  await expect(page.locator('#town-evolution-seal .loaded')).toBeVisible();
+  expect(portraits.size).toBe(0);
+  await page.getByRole('button', { name: /进化塔/ }).click();
+  await expect(page.locator('#progression-roster .loaded img')).toHaveCount(12);
+  expect(portraits.size).toBe(12);
+  expect(errors).toEqual([]);
+});
+
 test('auto battle is enabled by default and keeps its mode across battles', async ({ page }) => {
   await loadGame(page, { manual: false });
   await expect(page.locator('#auto-battle-btn')).toHaveText('自动：开');
@@ -150,7 +166,7 @@ test('Image2 manifest resolves every required asset and DOM art keeps safe fallb
     expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], `${id} remains the original 3×2 six-stage sheet`).toEqual([1536, 1024]);
   }
 
-  // These source PNGs are intentionally high-resolution. Wait for the shared
+  // The portraits keep their original resolution. Wait for the shared
   // cache to finish decoding before asserting the DOM copies across four
   // concurrently running viewport projects.
   await page.evaluate(() => window.SC.preloadArt(window.SC.CHARACTERS.map(character => character.art)));
@@ -292,6 +308,55 @@ test('boss changes at 70/35 percent and gains control resistance after interrupt
     return {stageTwo,stageThree,charge:chargeIntent.chargeTurns,resistance,firstControl,secondControl};
   });
   expect(result).toEqual({stageTwo:2,stageThree:3,charge:1,resistance:2,firstControl:true,secondControl:false});
+});
+
+test('hard control applied after a charged boss acts still interrupts its next action', async ({ page }) => {
+  await loadGame(page);
+  for (const types of [['freeze'], ['stun'], ['freeze', 'stun']]) {
+    const result = await page.evaluate(types => {
+      SC.startBattle();
+      BattleClock.clear();
+      const boss = SC.makeUnit(SC.ENEMIES[2][0], true);
+      state.enemies = [boss];
+      boss.spd = 1000;
+      boss._acted = true;
+      boss.charging = { skillIndex: 1, turns: 1 };
+      SC.setRandomSource(() => 0.99);
+      const applied = types.every(type => SC.applyStatus(boss, type, state.allies[0], 1, 1));
+      processDOT();
+      BattleClock.clear();
+      nextTurn();
+      return {
+        applied, skipped: boss._acted, charge: boss.charging, resistance: boss.controlResistTurns,
+        remaining: boss.debuffs.filter(status => types.includes(status.type)).length,
+      };
+    }, types);
+    expect(result).toEqual({ applied: true, skipped: true, charge: null, resistance: 2, remaining: 0 });
+  }
+});
+
+test('fusion instant kills bypass a guard while the boss remains immune', async ({ page }) => {
+  await loadGame(page);
+  for (const key of ['thunder+dark', 'dark+fire+thunder']) {
+    const result = await page.evaluate(key => {
+      SC.startBattle();
+      BattleClock.clear();
+      SC.setRandomSource(() => 0);
+      const target = SC.makeUnit(SC.ENEMIES[1][0], true);
+      const guard = SC.makeUnit(SC.ENEMIES[1][1], true);
+      const boss = SC.makeUnit(SC.ENEMIES[2][0], true);
+      target.curHp = target.maxHp = 4000;
+      target.shield = 500;
+      guard.guardState = { redirectPct: 0.5, turns: 1 };
+      state.enemies = [target, guard];
+      const fusion = fusionInfo(key.split('+'));
+      fusion.apply(state.allies[0]);
+      state.enemies = [boss];
+      fusion.apply(state.allies[0]);
+      return { killed: !target.alive && target.curHp === 0, bossAlive: boss.alive };
+    }, key);
+    expect(result).toEqual({ killed: true, bossAlive: true });
+  }
 });
 
 test('wave clear pauses safely for a three-choice formula and locks milestone reward', async ({ page }) => {

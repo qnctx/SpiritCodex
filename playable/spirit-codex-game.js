@@ -500,7 +500,7 @@ function showScreen(id){
   if(id==='town-screen'){
     TOWN_SEAL_ART.forEach(([hostId,src,alt,fallback])=>{if(!$(hostId)?.querySelector('img[data-art]'))setUiArt(hostId,src,alt,fallback,'building-art');});
     preloadArt([ART.backgrounds.town]);
-    renderProgression();
+    updateTownProgressionSummary();
   }
   if(id==='roster-screen'){preloadArt([ART.backgrounds.roster,...CHARACTERS.map(character=>character.art)]);buildRoster();}
   if(id==='formation-screen'){
@@ -790,7 +790,8 @@ function processTurn(){
   if(u.alive&&(hasStatus(u,'freeze')||hasStatus(u,'stun'))){
     const controlType=hasStatus(u,'freeze')?'freeze':'stun';
     spawnFloat(u,controlType==='freeze'?'冰冻':'麻痹','#7ec8e3');
-    consumeStatus(u,controlType);
+    // Simultaneous controls spend the same missed action.
+    u.debuffs=u.debuffs.filter(status=>!HARD_CONTROL_TYPES.has(status.type)||--status.turns>0);
     if(u.boss){
       u.controlResistTurns=Math.max(u.controlResistTurns,2);
       if(u.charging){pushLog(`⛓ ${u.name} 的蓄力被打断`);window.BossTactics?.open(u,'interrupted');u.charging=null;u.patternStep++;}
@@ -849,7 +850,7 @@ function processDOT(){
     });
     if(u.alive&&hasStatus(u,'regen'))healUnit(u,Math.floor(u.maxHp*0.03));
     if(u.alive&&u.passive&&u.passive.type==='selfRegen')healUnit(u,Math.floor(u.maxHp*u.passive.val));
-    u.debuffs=u.debuffs.filter(d=>deferredDots.has(d)||--d.turns>0);
+    u.debuffs=u.debuffs.filter(d=>HARD_CONTROL_TYPES.has(d.type)||deferredDots.has(d)||--d.turns>0);
     u.buffs=u.buffs.filter(b=>--b.turns>0);
     u.cooldowns=(u.cooldowns||[]).map(turns=>Math.max(0,turns-1));
     if(u.guardState&&--u.guardState.turns<=0)u.guardState=null;
@@ -882,7 +883,6 @@ function addBuff(u,buff){
   return true;
 }
 function consumeBuff(u,type){ const i=u.buffs.findIndex(b=>b.type===type); if(i>=0)u.buffs.splice(i,1); }
-function consumeStatus(u,type){ let i=u.debuffs.findIndex(d=>d.type===type); if(i>=0){u.debuffs.splice(i,1);return;} consumeBuff(u,type); }
 function effAtk(u){
   let a=u.atk;
   if(u.passive&&u.passive.type==='lowhp'&&u.curHp/u.maxHp<u.passive.threshold)a*=1+u.passive.val;
@@ -1003,6 +1003,12 @@ function applyDamageToUnit(tgt,dmg,src,opts={}){
   return {dealt,absorbed,redirected,killed};
 }
 function dealRaw(src,tgt,dmg,opts={}){ return applyDamageToUnit(tgt,dmg,src,opts).dealt; }
+function tryInstantKill(src,target,chance){
+  if(!target.alive||target.boss||random()>=chance)return false;
+  const result=applyDamageToUnit(target,target.curHp,src,{ignoreShield:true,ignoreGuard:true,noCounter:true});
+  if(result.killed)spawnFloat(target,'即死','#e0493b');
+  return result.killed;
+}
 function dealDamage(src,sk,tgt,fromPlayer,opts={}){
   if(!src||!src.alive||!tgt||!tgt.alive)return 0;
   if(hasStatus(src,'blind')&&random()<0.25){spawnFloat(src,'MISS','#fff');return 0;}
@@ -2150,13 +2156,19 @@ function progressionSkillPowerText(skill){
   values.push(skill.ult?'100 能量':skill.cooldown?`冷却 ${skill.cooldown}`:'无冷却');
   return values.join(' · ');
 }
+function updateTownProgressionSummary(){
+  const summary=$('town-progression-summary');
+  if(!summary||!state.progression)return;
+  const {codexLevel,resources}=state.progression;
+  summary.textContent=`图谱 Lv.${codexLevel} · 灵墨 ${resources.ink} · 元素尘 ${resources.elementDust} · 精华 ${resources.essence}`;
+}
 function renderProgression(){
   if(!$('progression-screen')||!state.progression)return false;
   const resources=state.progression.resources;
+  updateTownProgressionSummary();
   if($('resource-ink'))$('resource-ink').textContent=resources.ink;
   if($('resource-dust'))$('resource-dust').textContent=resources.elementDust;
   if($('resource-essence'))$('resource-essence').textContent=resources.essence;
-  const townSummary=$('town-progression-summary');if(townSummary)townSummary.textContent=`图谱 Lv.${state.progression.codexLevel} · 灵墨 ${resources.ink} · 元素尘 ${resources.elementDust} · 精华 ${resources.essence}`;
 
   const roster=$('progression-roster');
   if(roster){
@@ -2473,7 +2485,7 @@ function validateGameData(){
   const errors=[];
   errors.push(...(window.BattleFacing?.validate([...CHARACTERS,...ENEMIES.flat(),...Object.values(SUMMONS)])||[]));
   const ids=new Set();
-  const validArt=src=>typeof src==='string'&&src.startsWith('assets/')&&src.endsWith('.png');
+  const validArt=src=>typeof src==='string'&&src.startsWith('assets/')&&/\.(?:png|webp)$/.test(src);
   const validTypes=new Set(['attack','aoe','heal','shield','buff','cleanse','summon']);
   const validPassives=new Set(['lowhp','counter','selfRegen','resUp','crtUp','teamHaste','firstAct','shock','lifesteal','guardian','sanction']);
   CHARACTERS.forEach((c,index)=>{

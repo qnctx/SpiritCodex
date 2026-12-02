@@ -3,16 +3,16 @@
 (function(){
   'use strict';
   const rows=[
-    ['characters/char-h1-fire-ranger.png',1,.77,.42],['characters/char-h2-fire-guardian.png',-1,.20,.40],
-    ['characters/char-w1-water-healer.png',1,.78,.39],['characters/char-w2-tide-warden.png',1,.21,.12],
-    ['characters/char-a1-wind-ranger.png',1,.78,.40],['characters/char-a2-wind-alchemist.png',-1,.19,.16],
-    ['characters/char-t1-thunder-warrior.png',1,.80,.80],['characters/char-t2-thunder-mage.png',-1,.14,.12],
-    ['characters/char-d1-shadow-assassin.png',-1,.12,.56],['characters/char-d2-necromancer.png',1,.84,.21],
-    ['characters/char-l1-light-priestess.png',1,.82,.32],['characters/char-l2-light-paladin.png',1,.56,.80],
-    ['summons/summon-wind-eagle.png',-1,.405,.337],['summons/summon-skeleton-warrior.png',-1,.22,.52],
-    ['enemies/enemy-shadow-wolf.png',-1,.24,.37],['enemies/enemy-shadow-bat.png',-1,.49,.60],
-    ['enemies/enemy-flame-demon-soldier.png',-1,.77,.70],['enemies/enemy-frost-guardian.png',-1,.13,.74],
-    ['enemies/enemy-storm-herald.png',1,.74,.30],['enemies/enemy-chaos-elemental.png',-1,.50,.36]
+    ['characters/char-h1-fire-ranger.webp',1,.77,.42],['characters/char-h2-fire-guardian.webp',-1,.20,.40],
+    ['characters/char-w1-water-healer.webp',1,.78,.39],['characters/char-w2-tide-warden.webp',1,.21,.12],
+    ['characters/char-a1-wind-ranger.webp',1,.78,.40],['characters/char-a2-wind-alchemist.webp',-1,.19,.16],
+    ['characters/char-t1-thunder-warrior.webp',1,.80,.80],['characters/char-t2-thunder-mage.webp',-1,.14,.12],
+    ['characters/char-d1-shadow-assassin.webp',-1,.12,.56],['characters/char-d2-necromancer.webp',1,.84,.21],
+    ['characters/char-l1-light-priestess.webp',1,.82,.32],['characters/char-l2-light-paladin.webp',1,.56,.80],
+    ['summons/summon-wind-eagle.webp',-1,.405,.337],['summons/summon-skeleton-warrior.webp',-1,.22,.52],
+    ['enemies/enemy-shadow-wolf.webp',-1,.24,.37],['enemies/enemy-shadow-bat.webp',-1,.49,.60],
+    ['enemies/enemy-flame-demon-soldier.webp',-1,.77,.70],['enemies/enemy-frost-guardian.webp',-1,.13,.74],
+    ['enemies/enemy-storm-herald.webp',1,.74,.30],['enemies/enemy-chaos-elemental.webp',-1,.50,.36]
   ];
   const catalog=Object.freeze(Object.fromEntries(rows.map(([file,sourceFacing,u,v])=>['assets/'+file,Object.freeze({sourceFacing,socket:Object.freeze([u,v])})])));
   function art(unit){return catalog[unit?.art]||{sourceFacing:unit?.isEnemy?-1:1,socket:[unit?.isEnemy?.25:.75,.4]};}

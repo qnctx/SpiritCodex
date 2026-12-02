@@ -50,12 +50,12 @@
 
 | 配方 | 当前游戏实录 |
 | --- | --- |
-| 炎羽天陨 | [观看 v4 实录](../playable/assets/combos/videos/ultimate-phoenix-v4.webm) |
-| 雷海龙裁 | [观看 v4 实录](../playable/assets/combos/videos/ultimate-leviathan-v4.webm) |
-| 熔日圣垒 | [观看 v4 实录](../playable/assets/combos/videos/ultimate-bastion-v4.webm) |
-| 星泉复苏 | [观看 v4 实录](../playable/assets/combos/videos/ultimate-spring-v4.webm) |
-| 蚀月雷刃 | [观看 v4 实录](../playable/assets/combos/videos/ultimate-eclipse-v4.webm) |
-| 冥风军势 | [观看 v4 实录](../playable/assets/combos/videos/ultimate-legion-v4.webm) |
+| 炎羽天陨 | [观看 v4 实录](media/combo-history/ultimate-phoenix-v4.webm) |
+| 雷海龙裁 | [观看 v4 实录](media/combo-history/ultimate-leviathan-v4.webm) |
+| 熔日圣垒 | [观看 v4 实录](media/combo-history/ultimate-bastion-v4.webm) |
+| 星泉复苏 | [观看 v4 实录](media/combo-history/ultimate-spring-v4.webm) |
+| 蚀月雷刃 | [观看 v4 实录](media/combo-history/ultimate-eclipse-v4.webm) |
+| 冥风军势 | [观看 v4 实录](media/combo-history/ultimate-legion-v4.webm) |
 
 ## 你可以这样验收
 
@@ -83,8 +83,8 @@
 
 参考图（顺序为上行、下行）：
 
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-h1-fire-ranger.png`
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-a1-wind-ranger.png`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-h1-fire-ranger.webp`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-a1-wind-ranger.webp`
 
 ```text
 Use case: stylized-concept.
@@ -99,8 +99,8 @@ TOP ROW: the red long-ponytail fire female archer in black/red brass-trim armor 
 
 参考图（顺序为上行、下行）：
 
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-w2-tide-warden.png`
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-t1-thunder-warrior.png`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-w2-tide-warden.webp`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-t1-thunder-warrior.webp`
 
 ```text
 Use case: stylized-concept.
@@ -115,8 +115,8 @@ TOP ROW: mature dark-haired bearded navy/brass armored tide warden from Image1, 
 
 参考图（顺序为上行、下行）：
 
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-h2-fire-guardian.png`
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-l2-light-paladin.png`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-h2-fire-guardian.webp`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-l2-light-paladin.webp`
 
 ```text
 Use case: stylized-concept.
@@ -131,8 +131,8 @@ TOP ROW: orange flaming short-haired/bearded furnace guardian in dark brass heav
 
 参考图（顺序为上行、下行）：
 
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-w1-water-healer.png`
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-l1-light-priestess.png`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-w1-water-healer.webp`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-l1-light-priestess.webp`
 
 ```text
 Use case: stylized-concept.
@@ -147,8 +147,8 @@ TOP ROW: long ice-blue-haired water priestess in blue/white robes and spiked gol
 
 参考图（顺序为上行、下行）：
 
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-d1-shadow-assassin.png`
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-t2-thunder-mage.png`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-d1-shadow-assassin.webp`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-t2-thunder-mage.webp`
 
 ```text
 Use case: stylized-concept.
@@ -163,8 +163,8 @@ TOP ROW: dark long-haired purple/black leather female assassin with two curved s
 
 参考图（顺序为上行、下行）：
 
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-d2-necromancer.png`
-- `E:/myProject/SpiritCodex/playable/assets/characters/char-a2-wind-alchemist.png`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-d2-necromancer.webp`
+- `E:/myProject/SpiritCodex/playable/assets/characters/char-a2-wind-alchemist.webp`
 
 ```text
 Use case: stylized-concept.

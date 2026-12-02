@@ -220,28 +220,28 @@ const EXPEDITION_RULES = {maxContracts:3,defaultDifficulty:'standard',defaultSee
 // ── Image2 美术资产（相对 playable/spirit-codex.html）──
 const ART = {
   backgrounds:{
-    title:'assets/backgrounds/bg-title-codex-hall.png',
-    town:'assets/backgrounds/bg-town-alchemy-haven.png',
-    roster:'assets/backgrounds/bg-roster-archive.png',
-    formation:'assets/backgrounds/bg-formation-war-table.png',
+    title:'assets/backgrounds/bg-title-codex-hall.webp',
+    town:'assets/backgrounds/bg-town-alchemy-haven.webp',
+    roster:'assets/backgrounds/bg-roster-archive.webp',
+    formation:'assets/backgrounds/bg-formation-war-table.webp',
     battle:[
-      'assets/backgrounds/bg-battle-wave-01-shadow-ruins.png',
-      'assets/backgrounds/bg-battle-wave-02-elemental-foundry.png',
-      'assets/backgrounds/bg-battle-wave-03-chaos-sanctum.png',
+      'assets/backgrounds/bg-battle-wave-01-shadow-ruins.webp',
+      'assets/backgrounds/bg-battle-wave-02-elemental-foundry.webp',
+      'assets/backgrounds/bg-battle-wave-03-chaos-sanctum.webp',
     ],
   },
   // UI 装饰同样走安全加载；若后续替换或文件缺失，会保留炼金符号/文字回退。
   ui:{
-    emblem:'assets/ui/ui-sixfold-emblem.png',
-    victoryCrest:'assets/ui/ui-victory-crest.png',
-    defeatCrest:'assets/ui/ui-defeat-crest.png',
-    panelGrain:'assets/ui/ui-panel-grain.png',
-    mapSeal:'assets/ui/town-map-seal.png',
-    rosterSeal:'assets/ui/town-roster-seal.png',
-    recruitSeal:'assets/ui/town-recruit-seal.png',
-    forgeSeal:'assets/ui/town-forge-seal.png',
-    apothecarySeal:'assets/ui/town-apothecary-seal.png',
-    evolutionSeal:'assets/ui/town-evolution-seal.png',
+    emblem:'assets/ui/ui-sixfold-emblem.webp',
+    victoryCrest:'assets/ui/ui-victory-crest.webp',
+    defeatCrest:'assets/ui/ui-defeat-crest.webp',
+    panelGrain:'assets/ui/ui-panel-grain.webp',
+    mapSeal:'assets/ui/town-map-seal.webp',
+    rosterSeal:'assets/ui/town-roster-seal.webp',
+    recruitSeal:'assets/ui/town-recruit-seal.webp',
+    forgeSeal:'assets/ui/town-forge-seal.webp',
+    apothecarySeal:'assets/ui/town-apothecary-seal.webp',
+    evolutionSeal:'assets/ui/town-evolution-seal.webp',
   },
 };
 
@@ -270,13 +270,13 @@ const STATUS = {
 //  cooldown（使用后需等待的完整回合数；大招仍由能量限制，记为 0）,
 //  desc, fx(美术特效提示词)}
 const SUMMONS = {
-  wind_eagle:{name:'风鹰', element:'wind', pos:'back', art:'assets/summons/summon-wind-eagle.png', hp:420, atk:74, def:28, spd:112, skills:[{name:'风爪',type:'attack',mult:1.0,cooldown:0}]},
-  skeleton:  {name:'骷髅战士', element:'dark', pos:'front', art:'assets/summons/summon-skeleton-warrior.png', hp:640, atk:62, def:42, spd:58, skills:[{name:'骨爪',type:'attack',mult:1.0,cooldown:0}]},
+  wind_eagle:{name:'风鹰', element:'wind', pos:'back', art:'assets/summons/summon-wind-eagle.webp', hp:420, atk:74, def:28, spd:112, skills:[{name:'风爪',type:'attack',mult:1.0,cooldown:0}]},
+  skeleton:  {name:'骷髅战士', element:'dark', pos:'front', art:'assets/summons/summon-skeleton-warrior.webp', hp:640, atk:62, def:42, spd:58, skills:[{name:'骨爪',type:'attack',mult:1.0,cooldown:0}]},
 };
 
 // ── 12 位正式角色（game-art-design.md）──
 const CHARACTERS = [
-  { id:'H1', name:'艾拉·炎棘', element:'fire', element2:'wind', rarity:'SSR', role:'狙击', pos:'back', art:'assets/characters/char-h1-fire-ranger.png',
+  { id:'H1', name:'艾拉·炎棘', element:'fire', element2:'wind', rarity:'SSR', role:'狙击', pos:'back', art:'assets/characters/char-h1-fire-ranger.webp',
     intro:'火元素大师，手持燃烧长弓，性格冷静。',
     hp:760, atk:150, def:42, spd:96, crt:35, ctd:165, res:30, em:60, int:70,
     skills:[
@@ -287,7 +287,7 @@ const CHARACTERS = [
     ],
     passive:{name:'低血狂暴', type:'lowhp', val:0.3, threshold:0.3, desc:'生命低于 30% 时攻击力 +30%。'} },
 
-  { id:'H2', name:'洛恩·炉火', element:'fire', element2:'water', rarity:'SR', role:'护卫', pos:'front', art:'assets/characters/char-h2-fire-guardian.png',
+  { id:'H2', name:'洛恩·炉火', element:'fire', element2:'water', rarity:'SR', role:'护卫', pos:'front', art:'assets/characters/char-h2-fire-guardian.webp',
     intro:'炼金术士，用火焰大剑，性格豪爽。',
     hp:1340, atk:96, def:82, spd:55, crt:15, ctd:140, res:50, em:40, int:45,
     skills:[
@@ -298,7 +298,7 @@ const CHARACTERS = [
     ],
     passive:{name:'炽炎反击', type:'counter', val:0.3, desc:'受到攻击时，反弹 30% 攻击力的伤害。'} },
 
-  { id:'W1', name:'汐·深澜', element:'water', element2:'light', rarity:'SSR', role:'治疗', pos:'back', art:'assets/characters/char-w1-water-healer.png',
+  { id:'W1', name:'汐·深澜', element:'water', element2:'light', rarity:'SSR', role:'治疗', pos:'back', art:'assets/characters/char-w1-water-healer.webp',
     intro:'水元素使，能操控水流和冰霜，性格温柔。',
     hp:840, atk:76, def:52, spd:80, crt:15, ctd:140, res:65, em:70, int:75,
     skills:[
@@ -309,7 +309,7 @@ const CHARACTERS = [
     ],
     passive:{name:'快速恢复', type:'selfRegen', val:0.03, desc:'每回合结束回复自身 3% 生命。'} },
 
-  { id:'W2', name:'亚瑟·潮汐', element:'water', element2:'thunder', rarity:'SR', role:'控制', pos:'front', art:'assets/characters/char-w2-tide-warden.png',
+  { id:'W2', name:'亚瑟·潮汐', element:'water', element2:'thunder', rarity:'SR', role:'控制', pos:'front', art:'assets/characters/char-w2-tide-warden.webp',
     intro:'前航海士，用三叉戟，性格沉稳。',
     hp:1280, atk:98, def:76, spd:60, crt:18, ctd:145, res:55, em:45, int:50,
     skills:[
@@ -320,7 +320,7 @@ const CHARACTERS = [
     ],
     passive:{name:'坚韧', type:'resUp', val:0.25, desc:'韧性 +25%，更不易被控制。'} },
 
-  { id:'A1', name:'琳·风羽', element:'wind', element2:'fire', rarity:'SSR', role:'召唤', pos:'back', art:'assets/characters/char-a1-wind-ranger.png',
+  { id:'A1', name:'琳·风羽', element:'wind', element2:'fire', rarity:'SSR', role:'召唤', pos:'back', art:'assets/characters/char-a1-wind-ranger.webp',
     intro:'风元素游侠，能召唤风鹰，性格活泼。',
     hp:780, atk:140, def:44, spd:100, crt:30, ctd:160, res:32, em:62, int:68,
     skills:[
@@ -331,7 +331,7 @@ const CHARACTERS = [
     ],
     passive:{name:'鹰眼', type:'crtUp', val:15, desc:'暴击率 +15%。'} },
 
-  { id:'A2', name:'赛巴斯', element:'wind', element2:'light', rarity:'SR', role:'辅助', pos:'back', art:'assets/characters/char-a2-wind-alchemist.png',
+  { id:'A2', name:'赛巴斯', element:'wind', element2:'light', rarity:'SR', role:'辅助', pos:'back', art:'assets/characters/char-a2-wind-alchemist.webp',
     intro:'老炼金师，用风魔法强化队友，性格稳重。',
     hp:880, atk:74, def:54, spd:78, crt:12, ctd:135, res:60, em:66, int:72,
     skills:[
@@ -342,7 +342,7 @@ const CHARACTERS = [
     ],
     passive:{name:'启程', type:'teamHaste', val:0.2, turns:1, desc:'战斗开始时全队速度 +20%（首回合）。'} },
 
-  { id:'T1', name:'扎克·雷鸣', element:'thunder', element2:'dark', rarity:'SSR', role:'爆发', pos:'back', art:'assets/characters/char-t1-thunder-warrior.png',
+  { id:'T1', name:'扎克·雷鸣', element:'thunder', element2:'dark', rarity:'SSR', role:'爆发', pos:'back', art:'assets/characters/char-t1-thunder-warrior.webp',
     intro:'雷元素战神，近战雷电，性格暴烈。',
     hp:820, atk:152, def:46, spd:88, crt:33, ctd:170, res:30, em:64, int:66,
     skills:[
@@ -353,7 +353,7 @@ const CHARACTERS = [
     ],
     passive:{name:'蓄能', type:'firstAct', val:0.3, desc:'本场首次行动攻击 +30%。'} },
 
-  { id:'T2', name:'奈娜·闪电', element:'thunder', element2:'water', rarity:'SR', role:'控制', pos:'back', art:'assets/characters/char-t2-thunder-mage.png',
+  { id:'T2', name:'奈娜·闪电', element:'thunder', element2:'water', rarity:'SR', role:'控制', pos:'back', art:'assets/characters/char-t2-thunder-mage.webp',
     intro:'年轻的雷系法师，性格冷静内敛。',
     hp:800, atk:94, def:48, spd:92, crt:22, ctd:150, res:50, em:60, int:64,
     skills:[
@@ -364,7 +364,7 @@ const CHARACTERS = [
     ],
     passive:{name:'感电', type:'shock', val:0.15, desc:'攻击有 15% 几率使目标麻痹。'} },
 
-  { id:'D1', name:'薇洛·暗舞', element:'dark', element2:'wind', rarity:'SSR', role:'刺客', pos:'back', art:'assets/characters/char-d1-shadow-assassin.png',
+  { id:'D1', name:'薇洛·暗舞', element:'dark', element2:'wind', rarity:'SSR', role:'刺客', pos:'back', art:'assets/characters/char-d1-shadow-assassin.webp',
     intro:'暗元素杀手，速度极快，性格神秘。',
     hp:760, atk:150, def:40, spd:106, crt:38, ctd:175, res:28, em:60, int:67,
     skills:[
@@ -375,7 +375,7 @@ const CHARACTERS = [
     ],
     passive:{name:'嗜血', type:'lifesteal', val:0.25, desc:'造成伤害的 25% 转化为自身生命。'} },
 
-  { id:'D2', name:'卡尔·冥府', element:'dark', element2:'fire', rarity:'SR', role:'召唤', pos:'front', art:'assets/characters/char-d2-necromancer.png',
+  { id:'D2', name:'卡尔·冥府', element:'dark', element2:'fire', rarity:'SR', role:'召唤', pos:'front', art:'assets/characters/char-d2-necromancer.webp',
     intro:'亡灵术士，能召唤骷髅战士，性格阴沉。',
     hp:1140, atk:90, def:70, spd:58, crt:16, ctd:145, res:48, em:58, int:62,
     skills:[
@@ -386,7 +386,7 @@ const CHARACTERS = [
     ],
     passive:{name:'亡者庇护', type:'guardian', val:0.15, desc:'有队友倒下时，自身获得 15% 最大生命的护盾。'} },
 
-  { id:'L1', name:'艾琳·圣光', element:'light', element2:'water', rarity:'SSR', role:'治疗', pos:'back', art:'assets/characters/char-l1-light-priestess.png',
+  { id:'L1', name:'艾琳·圣光', element:'light', element2:'water', rarity:'SSR', role:'治疗', pos:'back', art:'assets/characters/char-l1-light-priestess.webp',
     intro:'光元素大祭司，能治疗和复活，性格圣洁。',
     hp:860, atk:74, def:54, spd:82, crt:14, ctd:140, res:70, em:72, int:78,
     skills:[
@@ -397,7 +397,7 @@ const CHARACTERS = [
     ],
     passive:{name:'圣愈', type:'selfRegen', val:0.03, desc:'每回合结束回复自身 3% 生命。'} },
 
-  { id:'L2', name:'雷欧·裁决', element:'light', element2:'thunder', rarity:'SR', role:'输出', pos:'front', art:'assets/characters/char-l2-light-paladin.png',
+  { id:'L2', name:'雷欧·裁决', element:'light', element2:'thunder', rarity:'SR', role:'输出', pos:'front', art:'assets/characters/char-l2-light-paladin.webp',
     intro:'圣殿骑士，用圣光剑，性格正直。',
     hp:1180, atk:122, def:72, spd:70, crt:25, ctd:155, res:52, em:50, int:55,
     skills:[
@@ -425,31 +425,31 @@ const CHARACTER_PORTRAITS = {
 };
 
 const ENEMIES = [
-  [ {name:'暗影狼',element:'dark',art:'assets/enemies/enemy-shadow-wolf.png',hp:540,atk:86,def:34,spd:68,res:24,em:20,int:10,
+  [ {name:'暗影狼',element:'dark',art:'assets/enemies/enemy-shadow-wolf.webp',hp:540,atk:86,def:34,spd:68,res:24,em:20,int:10,
      intent:{archetype:'packHunter',targetRule:'front',pattern:[0],packBonus:{allyArchetype:'packHunter',damagePerAlly:0.15,maxStacks:2}},
      skills:[{name:'撕咬',type:'attack',mult:1.1,cooldown:0,intent:{type:'attack',label:'狼群撕咬',target:'front',telegraph:'锁定前排；每名存活狼同伴使伤害提高 15%'}}]},
-    {name:'暗影狼',element:'dark',art:'assets/enemies/enemy-shadow-wolf.png',hp:540,atk:86,def:34,spd:64,res:24,em:20,int:10,
+    {name:'暗影狼',element:'dark',art:'assets/enemies/enemy-shadow-wolf.webp',hp:540,atk:86,def:34,spd:64,res:24,em:20,int:10,
      intent:{archetype:'packHunter',targetRule:'front',pattern:[0],packBonus:{allyArchetype:'packHunter',damagePerAlly:0.15,maxStacks:2}},
      skills:[{name:'撕咬',type:'attack',mult:1.1,cooldown:0,intent:{type:'attack',label:'狼群撕咬',target:'front',telegraph:'锁定前排；每名存活狼同伴使伤害提高 15%'}}]},
-    {name:'暗影蝠',element:'dark',art:'assets/enemies/enemy-shadow-bat.png',hp:420,atk:96,def:26,spd:84,res:22,em:20,int:10,
+    {name:'暗影蝠',element:'dark',art:'assets/enemies/enemy-shadow-bat.webp',hp:420,atk:96,def:26,spd:84,res:22,em:20,int:10,
      intent:{archetype:'backlineRaider',targetRule:'back',pattern:[0,1,0]},
      skills:[{name:'暗影袭',type:'attack',mult:1.2,cooldown:0,intent:{type:'attack',label:'后排突袭',target:'back',telegraph:'越过前排，袭击后排目标'}},
              {name:'噬魂',type:'attack',mult:1.0,status:'curse',statusChance:1,statusTurns:2,cooldown:2,intent:{type:'debuff',label:'噬魂诅咒',target:'back',telegraph:'诅咒后排目标 2 回合'}}]} ],
-  [ {name:'炎魔兵',element:'fire',art:'assets/enemies/enemy-flame-demon-soldier.png',hp:720,atk:108,def:46,spd:60,res:30,em:30,int:15,
+  [ {name:'炎魔兵',element:'fire',art:'assets/enemies/enemy-flame-demon-soldier.webp',hp:720,atk:108,def:46,spd:60,res:30,em:30,int:15,
      intent:{archetype:'burner',targetRule:'front',pattern:[0,1,0]},
      skills:[{name:'火焰斩',type:'attack',mult:1.2,cooldown:0,intent:{type:'attack',label:'火焰斩',target:'front',telegraph:'攻击前排单体'}},
              {name:'炽炎',type:'attack',mult:1.1,dot:'burn',dotTurns:2,cooldown:2,intent:{type:'debuff',label:'炽炎灼烧',target:'front',telegraph:'攻击前排并施加 2 回合灼烧'}}]},
-    {name:'冰霜守卫',element:'water',art:'assets/enemies/enemy-frost-guardian.png',hp:820,atk:84,def:64,spd:50,res:40,em:30,int:15,
+    {name:'冰霜守卫',element:'water',art:'assets/enemies/enemy-frost-guardian.webp',hp:820,atk:84,def:64,spd:50,res:40,em:30,int:15,
      intent:{archetype:'guardian',targetRule:'front',pattern:[0,2,1],guardPriorityHpPct:0.70},
      skills:[{name:'冰锤',type:'attack',mult:1.1,cooldown:0,intent:{type:'attack',label:'冰锤',target:'front',telegraph:'攻击前排单体'}},
              {name:'霜冻',type:'attack',mult:1.0,status:'slow',statusChance:1,statusTurns:2,cooldown:2,intent:{type:'debuff',label:'霜冻压制',target:'front',telegraph:'攻击前排并减速 2 回合'}},
              {name:'寒霜壁垒',type:'shield',shieldPct:0.20,guard:{redirectPct:0.50,turns:1},cooldown:3,intent:{type:'defend',label:'寒霜护卫',target:'allAllies',telegraph:'全体获得 20% 最大生命护盾；替同伴承受 50% 伤害 1 回合'}}]},
-    {name:'风暴使者',element:'wind',art:'assets/enemies/enemy-storm-herald.png',hp:640,atk:120,def:38,spd:86,res:30,em:30,int:15,
+    {name:'风暴使者',element:'wind',art:'assets/enemies/enemy-storm-herald.webp',hp:640,atk:120,def:38,spd:86,res:30,em:30,int:15,
      intent:{archetype:'hasteSupport',targetRule:'back',pattern:[2,0,1],speedBias:0.20},
      skills:[{name:'风刃',type:'attack',mult:1.3,cooldown:0,intent:{type:'attack',label:'高速风刃',target:'back',telegraph:'高速攻击后排目标'}},
              {name:'疾风',type:'attack',mult:1.1,status:'blind',statusChance:0.3,statusTurns:2,cooldown:2,intent:{type:'debuff',label:'疾风障目',target:'back',telegraph:'攻击后排，30% 几率致盲 2 回合'}},
              {name:'风暴号令',type:'buff',buff:{type:'spd',val:0.25,turns:2},team:true,cooldown:3,intent:{type:'buff',label:'风暴号令',target:'allAllies',telegraph:'全体敌人速度提高 25%，持续 2 回合'}}]} ],
-  [ {name:'混沌元素',element:'dark',art:'assets/enemies/enemy-chaos-elemental.png',hp:1700,atk:142,def:68,spd:74,res:44,em:50,int:30,boss:true,
+  [ {name:'混沌元素',element:'dark',art:'assets/enemies/enemy-chaos-elemental.webp',hp:1700,atk:142,def:68,spd:74,res:44,em:50,int:30,boss:true,
      intent:{archetype:'phaseBoss',targetRule:'front',pattern:[1,0,2,0],coreExposure:{interruptBonus:0.35,releaseBonus:0.20},
        phases:[
          {id:'凝聚',minHpPct:0.70,pattern:[1,0,2,0],telegraph:'开场预告风暴；打断或承伤后抓住核心暴露窗口'},
@@ -479,7 +479,7 @@ const FUSION2 = {
   'wind+dark':    {name:'暗影之息', emoji:'🍃', desc:'风刃带毒，破防 + 增伤', apply:(a)=>{ aoeEnemies(a,1.3); applyStatusAllEnemies('defBreak',2,1,a); }},
   'wind+light':   {name:'天空祝福', emoji:'🌤', desc:'全队加速 + 25% 最大生命护盾 + 韧性', apply:(a)=>{ buffTeam({type:'spd',val:0.4,turns:2}); shieldTeam(a,0.25); buffTeam({type:'res',val:0.2,turns:2}); }},
   'thunder+dark': {name:'暗雷', emoji:'🌑', desc:'无视护盾，10%即死（Boss免疫）+ 吸血', apply:(a)=>{ const d=aoeEnemies(a,1.4,null,true); healUnit(a,Math.floor(d*0.15));
-      state.enemies.forEach(e=>{ if(e.alive&&!e.boss&&random()<0.1){ applyDamageToUnit(e,e.curHp,a,{ignoreShield:true,noCounter:true}); spawnFloat(e,'即死','#e0493b'); } }); }},
+      state.enemies.forEach(e=>tryInstantKill(a,e,0.1)); }},
   'thunder+light':{name:'神圣闪电', emoji:'⚡', desc:'净化敌人增益 + 雷系队友下次增伤', apply:(a)=>{ aoeEnemies(a,1.3); state.enemies.forEach(e=>e.buffs=[]);
       state.allies.forEach(al=>{ if(al.alive&&al.element==='thunder') addBuff(al,{type:'nextDamage',val:0.5,turns:2}); }); }},
   'dark+light':   {name:'混沌', emoji:'🔮', desc:'随机 50% 治疗 / 50% 伤害', apply:(a)=>{ if(random()<0.5){ healTeam(a,0.22); pushLog('🔮 混沌赐福：全队治疗'); } else { aoeEnemies(a,1.5); pushLog('🔮 混沌吞噬：全队伤害'); } }},
@@ -488,7 +488,7 @@ const FUSION2 = {
 const FUSION3 = {
   'fire+water+wind':   {name:'龙卷风灾', emoji:'🌪', desc:'超大范围伤害 + 灼烧+冰冻+减速', apply:(a)=>{ aoeEnemies(a,2.2); applyDotAll('burn',2,a); applyStatusAllEnemies('freeze',1,1,a); applyStatusAllEnemies('slow',2,1,a); }},
   'dark+fire+thunder': {name:'毁灭降临', emoji:'💥', desc:'单体极高伤害，50%即死(Boss免疫)，自身损血10%', apply:(a)=>{ const t=state.enemies.filter(e=>e.alive).sort((x,y)=>y.curHp-x.curHp)[0];
-      if(t){ let dmg=Math.floor(effAtk(a)*3.0*getAdvantage(a.element,t.element)); if(!t.boss&&random()<0.5){applyDamageToUnit(t,t.curHp,a,{ignoreShield:true,noCounter:true});spawnFloat(t,'即死','#e0493b');} else dealRaw(a,t,dmg); }
+      if(t&&!tryInstantKill(a,t,0.5))dealRaw(a,t,Math.floor(effAtk(a)*3.0*getAdvantage(a.element,t.element)));
       const self=Math.floor(a.maxHp*0.1); a.curHp=Math.max(1,a.curHp-self); spawnFloat(a,'-'+self,'#e0493b'); }},
   'light+thunder+water':{name:'生命洪流', emoji:'🌟', desc:'全队满血复活 + 40% 最大生命护盾 + 清除负面', apply:(a)=>{ reviveTeam();
       healTeam(a,1.0); cleanseTeam(99); shieldTeam(a,0.40); }},

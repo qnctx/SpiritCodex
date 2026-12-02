@@ -74,8 +74,10 @@ async function main() {
     return result.result.result.value;
   });
   await send('Runtime.evaluate', { expression: `(() => {
+    const speed=24, realNow=performance.now.bind(performance), start=realNow();
     const nativeSetTimeout=window.setTimeout.bind(window);
-    window.setTimeout=(callback,delay,...args)=>nativeSetTimeout(callback,Math.min(Number(delay)||0,12),...args);
+    performance.now=()=>start+(realNow()-start)*speed;
+    window.setTimeout=(callback,delay,...args)=>nativeSetTimeout(callback,(Number(delay)||0)/speed,...args);
   })()` });
   console.log('[edge-smoke] browser ready');
   const expression = `(async () => {
@@ -85,7 +87,7 @@ async function main() {
     const waitImages=images=>Promise.all([...images].map(image=>image.complete?true:new Promise(resolve=>{image.addEventListener('load',resolve,{once:true});image.addEventListener('error',resolve,{once:true});})));
     out.valid = SC.validateGameData();
     out.requiredArt=SC.REQUIRED_ART.length;
-    out.manifestPaths=SC.REQUIRED_ART.every(src=>src.startsWith('assets/')&&src.endsWith('.png'));
+    out.manifestPaths=SC.REQUIRED_ART.every(src=>src.startsWith('assets/')&&(src.endsWith('.webp')||src.endsWith('.png')));
     await waitImages(document.querySelectorAll('#title-emblem img'));
     out.titleEmblem=!!document.querySelector('#title-emblem .loaded img');
     document.querySelector('.start-btn').click();
@@ -129,24 +131,29 @@ async function main() {
   }
   const result = remote.value;
   const failures = [];
-  if (!result.valid || result.cards !== 12 || result.requiredArt !== 48 || !result.manifestPaths) failures.push('data, art manifest, or roster validation failed');
+  if (!result.valid || result.cards !== 12 || result.requiredArt !== 49 || !result.manifestPaths) failures.push('data, art manifest, or roster validation failed');
   if(!result.autoDefault)failures.push('auto battle default failed');
   if(!result.titleEmblem||result.townSeals!==6||result.rosterArt!==12)failures.push('Image2 DOM art failed');
   if(!result.startDestination||!result.townToFormation||!result.exitButton||!result.hiddenScreensBlocked)failures.push('navigation controls failed');
-  if (result.lowDamage !== 180 || result.highDamage !== 73) failures.push('defense formula failed');
+  if (result.lowDamage !== 152 || result.highDamage !== 61) failures.push('defense formula failed');
   if (result.dual !== 15 || result.triple !== 4) failures.push('fusion lookup failed');
   if (!(result.karlDamage > 0) || result.summons !== 2 || result.summonPositions.some(pos=>pos!=='front')) failures.push('Karl combo skill failed');
   if (result.errorVisible) failures.push('runtime error overlay visible');
   const longRun = await send('Runtime.evaluate', { expression: `(async () => {
     resetGame(); SC.setAutoBattle(false); SC.setTeam([1,2,8,10]); SC.startBattle();
-    const started=performance.now(); let actions=0; let lastTurn=-1; let stagnant=0;
-    while(SC.state.phase!=='done'&&performance.now()-started<20000){
+    const started=Date.now(); let actions=0; let lastTurn=-1; let stagnant=0;
+    while(SC.state.phase!=='done'&&Date.now()-started<60000){
+      if(SC.state.phase==='intermission'){
+        const run=SC.state.run;
+        if(run.intermission.type==='formula')SC.chooseFormula(run.formulaOffers[0].id);
+        else SC.chooseCampOption('recover');
+      }
       if(SC.state.phase==='player'){
         const actor=SC.state.turnOrder[SC.state.curIdx];
         if(actor&&!actor.isSummon){
           const index=actor.energy>=actor.maxEnergy?actor.skills.findIndex(s=>s.ult):0;
           SC.playerSelectSkill(index<0?0:index);
-          if(SC.state.target){const target=SC.state.enemies.find(e=>e.alive);if(target)SC.resolveTarget(target);}
+          if(SC.state.target){const target=targetCandidates(SC.state.target.side)[0];if(target)SC.resolveTarget(target);}
           actions++;
         }
       }
@@ -168,8 +175,12 @@ async function main() {
       const canvas=document.querySelector('#battle-canvas').getBoundingClientRect();
       const ui=document.querySelector('#battle-ui').getBoundingClientRect();
       const auto=document.querySelector('#auto-battle-btn').getBoundingClientRect();
-      const exit=document.querySelector('.battle-top-actions .danger').getBoundingClientRect();
-      return {width:innerWidth,height:innerHeight,canvasHeight:canvas.height,uiBottom:ui.bottom,actionsInside:auto.left>=0&&exit.right<=innerWidth&&auto.top>=0&&exit.bottom<=innerHeight,actionsSeparate:auto.right<=exit.left,overflow:document.documentElement.scrollWidth>innerWidth};
+      const settings=document.querySelector('#battle-settings');
+      const menu=settings.querySelector('summary').getBoundingClientRect();
+      settings.open=true;
+      const exit=settings.querySelector('.danger').getBoundingClientRect();
+      settings.open=false;
+      return {width:innerWidth,height:innerHeight,canvasHeight:canvas.height,uiBottom:ui.bottom,actionsInside:auto.left>=0&&auto.top>=0&&menu.right<=innerWidth&&exit.width>0&&exit.left>=0&&exit.right<=innerWidth&&exit.bottom<=innerHeight,actionsSeparate:auto.right<=menu.left,overflow:document.documentElement.scrollWidth>innerWidth};
     })()`,returnByValue:true,awaitPromise:true});
     viewportChecks.push(layoutEval.result.result.value);
   }
@@ -177,12 +188,14 @@ async function main() {
   result.viewports=viewportChecks;
   if(viewportChecks.some(v=>v.canvasHeight<150||v.uiBottom>v.height+1||!v.actionsInside||!v.actionsSeparate||v.overflow))failures.push('responsive battle layout failed');
   console.log(JSON.stringify(result, null, 2));
-  if (failures.length) throw new Error(failures.join('; '));
   socket.close();
+  if (failures.length) throw new Error(failures.join('; '));
 }
 
 main().catch(error => { console.error(error.stack || error); process.exitCode = 1; }).finally(() => {
   if (browser) browser.kill();
   if (server) server.close();
-  if (profile) { try { fs.rmSync(profile, { recursive: true, force: true }); } catch (_) {} }
+  if (profile && path.dirname(path.resolve(profile)) === path.resolve(os.tmpdir()) && path.basename(profile).startsWith('spirit-codex-edge-')) {
+    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (_) {}
+  }
 });

@@ -71,7 +71,7 @@ Use case: stylized-concept. Asset type: production realtime game VFX SMALL PARTI
 - 新舞台与动作：`npx playwright test tests/playable/spirit-codex-combo-actions.spec.js tests/playable/spirit-codex-combo-motion.spec.js --workers=2`
 - 图片加载：运行原 `spirit-codex.spec.js` 的资产加载用例，当前41张必需图。
 - 可复现静帧：`node tests/playable/combo-motion-visual-qa.cjs`（支持 `--file`、`--only=bastion`）。输出系统临时目录 `spirit-codex-stage-v5-qa`。
-- 实时录制：`node tests/playable/ultimate-video-capture.cjs`，输出六段 `playable/assets/combos/videos/ultimate-{id}-v5.webm`；抽帧目录为系统临时目录 `spirit-codex-ultimate-video-v5-qa`。
+- v5 实录由 `node tests/playable/ultimate-video-capture.cjs` 生成。六段录像现存于 `docs/media/combo-history/ultimate-{id}-v5.webm`，当时的抽帧目录为系统临时目录 `spirit-codex-ultimate-video-v5-qa`。
 - 视频只读播放：`node tests/playable/ultimate-video-playback-check.cjs`。旧v3/v4录像保留为历史，不代表当前舞台。
 
 ## 本轮结果
@@ -87,9 +87,9 @@ Use case: stylized-concept. Asset type: production realtime game VFX SMALL PARTI
 
 | 合击 | v5实录 |
 | --- | --- |
-| 炎羽天陨 | [观看实录](../playable/assets/combos/videos/ultimate-phoenix-v5.webm) |
-| 雷海龙裁 | [观看实录](../playable/assets/combos/videos/ultimate-leviathan-v5.webm) |
-| 熔日圣垒 | [观看实录](../playable/assets/combos/videos/ultimate-bastion-v5.webm) |
-| 星泉复苏 | [观看实录](../playable/assets/combos/videos/ultimate-spring-v5.webm) |
-| 蚀月雷刃 | [观看实录](../playable/assets/combos/videos/ultimate-eclipse-v5.webm) |
-| 冥风军势 | [观看实录](../playable/assets/combos/videos/ultimate-legion-v5.webm) |
+| 炎羽天陨 | [观看实录](media/combo-history/ultimate-phoenix-v5.webm) |
+| 雷海龙裁 | [观看实录](media/combo-history/ultimate-leviathan-v5.webm) |
+| 熔日圣垒 | [观看实录](media/combo-history/ultimate-bastion-v5.webm) |
+| 星泉复苏 | [观看实录](media/combo-history/ultimate-spring-v5.webm) |
+| 蚀月雷刃 | [观看实录](media/combo-history/ultimate-eclipse-v5.webm) |
+| 冥风军势 | [观看实录](media/combo-history/ultimate-legion-v5.webm) |

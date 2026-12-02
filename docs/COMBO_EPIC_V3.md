@@ -29,12 +29,12 @@
 
 | 配方 | 新序列图 | 对应游戏实录 |
 | --- | --- | --- |
-| 炎羽天陨 | [六阶段图片](../playable/assets/combos/ultimate-phoenix-sequence-v3.png) | [观看视频](../playable/assets/combos/videos/ultimate-phoenix-v3.webm) |
-| 雷海龙裁 | [六阶段图片](../playable/assets/combos/ultimate-leviathan-sequence-v3.png) | [观看视频](../playable/assets/combos/videos/ultimate-leviathan-v3.webm) |
-| 熔日圣垒 | [六阶段图片](../playable/assets/combos/ultimate-bastion-sequence-v3.png) | [观看视频](../playable/assets/combos/videos/ultimate-bastion-v3.webm) |
-| 星泉复苏 | [六阶段图片](../playable/assets/combos/ultimate-spring-sequence-v3.png) | [观看视频](../playable/assets/combos/videos/ultimate-spring-v3.webm) |
-| 蚀月雷刃 | [六阶段图片](../playable/assets/combos/ultimate-eclipse-sequence-v3.png) | [观看视频](../playable/assets/combos/videos/ultimate-eclipse-v3.webm) |
-| 冥风军势 | [六阶段图片](../playable/assets/combos/ultimate-legion-sequence-v3.png) | [观看视频](../playable/assets/combos/videos/ultimate-legion-v3.webm) |
+| 炎羽天陨 | [六阶段图片](../playable/assets/combos/ultimate-phoenix-sequence-v3.png) | [观看视频](media/combo-history/ultimate-phoenix-v3.webm) |
+| 雷海龙裁 | [六阶段图片](../playable/assets/combos/ultimate-leviathan-sequence-v3.png) | [观看视频](media/combo-history/ultimate-leviathan-v3.webm) |
+| 熔日圣垒 | [六阶段图片](../playable/assets/combos/ultimate-bastion-sequence-v3.png) | [观看视频](media/combo-history/ultimate-bastion-v3.webm) |
+| 星泉复苏 | [六阶段图片](../playable/assets/combos/ultimate-spring-sequence-v3.png) | [观看视频](media/combo-history/ultimate-spring-v3.webm) |
+| 蚀月雷刃 | [六阶段图片](../playable/assets/combos/ultimate-eclipse-sequence-v3.png) | [观看视频](media/combo-history/ultimate-eclipse-v3.webm) |
+| 冥风军势 | [六阶段图片](../playable/assets/combos/ultimate-legion-sequence-v3.png) | [观看视频](media/combo-history/ultimate-legion-v3.webm) |
 
 ## 直接试玩步骤
 

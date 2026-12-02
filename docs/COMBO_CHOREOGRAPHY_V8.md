@@ -88,15 +88,15 @@ node tests/playable/ultimate-video-capture.cjs
 node tests/playable/ultimate-video-playback-check.cjs
 ```
 
-录像脚本已输出六段 `playable/assets/combos/videos/ultimate-{id}-v8.webm`，共9,386,625字节（约9.39MB）。8.4秒、1280×720、25fps编码、无声的真实游戏录屏，不是外部AI视频，也不代替实时游戏演出，不表示任何设备都能以25fps运行。临时录制前缀为 `spirit-codex-ultimate-v8-record-`，录像静帧目录为系统临时目录中的 `spirit-codex-ultimate-video-v8-qa`。
+录像脚本已输出六段 `docs/media/combo-history/ultimate-{id}-v8.webm`，共9,386,625字节（约9.39MB）。8.4秒、1280×720、25fps编码、无声的真实游戏录屏，不是外部AI视频，也不代替实时游戏演出，不表示任何设备都能以25fps运行。临时录制前缀为 `spirit-codex-ultimate-v8-record-`，录像静帧目录为系统临时目录中的 `spirit-codex-ultimate-video-v8-qa`。
 
 全部导出、实际看图与播放检查完成后，已将游戏的 `recipe.video` 更新至v8。未覆盖历史v7视频。
 
 | 合击 | 当前实录 |
 | --- | --- |
-| 炎羽天陨 | [凤凰振翼 → 天降火雨](../playable/assets/combos/videos/ultimate-phoenix-v8.webm) |
-| 雷海龙裁 | [青龙张口 → 水雷吐息](../playable/assets/combos/videos/ultimate-leviathan-v8.webm) |
-| 熔日圣垒 | [核心光矛与友方护盾](../playable/assets/combos/videos/ultimate-bastion-v8.webm) |
-| 星泉复苏 | [莲心分流治疗与复苏](../playable/assets/combos/videos/ultimate-spring-v8.webm) |
-| 蚀月雷刃 | [双刃挥击与交叉刃波](../playable/assets/combos/videos/ultimate-eclipse-v8.webm) |
-| 冥风军势 | [魂门齐射与友方入场](../playable/assets/combos/videos/ultimate-legion-v8.webm) |
+| 炎羽天陨 | [凤凰振翼 → 天降火雨](media/combo-history/ultimate-phoenix-v8.webm) |
+| 雷海龙裁 | [青龙张口 → 水雷吐息](media/combo-history/ultimate-leviathan-v8.webm) |
+| 熔日圣垒 | [核心光矛与友方护盾](media/combo-history/ultimate-bastion-v8.webm) |
+| 星泉复苏 | [莲心分流治疗与复苏](media/combo-history/ultimate-spring-v8.webm) |
+| 蚀月雷刃 | [双刃挥击与交叉刃波](media/combo-history/ultimate-eclipse-v8.webm) |
+| 冥风军势 | [魂门齐射与友方入场](media/combo-history/ultimate-legion-v8.webm) |

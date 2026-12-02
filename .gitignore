@@ -34,5 +34,5 @@ LingsuMVP/Recordings/
 /.tmp-edge-cdp/
 /.workbuddy/
 /.agents/
-/\!ids.includes(x))}
+/\!ids.includes(x))[}]
 /ids.indexOf(x)!

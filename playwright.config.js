@@ -1,4 +1,5 @@
 const { defineConfig, devices } = require('@playwright/test');
+const baseURL = `http://127.0.0.1:${process.env.PORT || 4173}`;
 
 module.exports = defineConfig({
   testDir: './tests/playable',
@@ -7,7 +8,7 @@ module.exports = defineConfig({
   fullyParallel: false,
   reporter: 'line',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL,
     browserName: 'chromium',
     channel: 'msedge',
     headless: true,
@@ -16,7 +17,7 @@ module.exports = defineConfig({
   },
   webServer: {
     command: 'node tests/playable/server.js',
-    url: 'http://127.0.0.1:4173/playable/spirit-codex.html',
+    url: `${baseURL}/playable/spirit-codex.html`,
     reuseExistingServer: true,
   },
   projects: [

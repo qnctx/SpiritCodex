@@ -47,7 +47,7 @@ test('every hero, enemy and summon artwork in the real data has explicit validat
   assert.equal(f.validate([{art:'assets/summons/new-pet.png'}]).length,1);
 });
 test('left-authored wind eagle mirrors towards right-hand foes, including its actual beak, and reverses for left-hand foes',()=>{
-  const f=facing(),eagle={art:'assets/summons/summon-wind-eagle.png',_x:200},enemy={isEnemy:true,_x:700};
+  const f=facing(),eagle={art:'assets/summons/summon-wind-eagle.webp',_x:200},enemy={isEnemy:true,_x:700};
   const right=f.pose(eagle,enemy);assert.equal(right.facing,1);assert.equal(right.mirror,-1);assert.equal(1-right.socket[0],.595);
   enemy._x=20;const left=f.pose(eagle,enemy);assert.equal(left.facing,-1);assert.equal(left.mirror,1);
   assert.equal(f.pose(eagle,null).mirror,-1);enemy._x=eagle._x;assert.equal(f.direction(eagle,enemy),1);

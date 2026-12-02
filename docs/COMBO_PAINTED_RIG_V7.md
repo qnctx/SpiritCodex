@@ -63,12 +63,12 @@ legion    c197ed4e5ddcdf4cedf93aed9d5ed8eceddef08feb08426184b352f7fede6414
 
 | 合击 | v7 录像 |
 | --- | --- |
-| 炎羽天陨 | [凤凰翼尾与冲击](../playable/assets/combos/videos/ultimate-phoenix-v7.webm) |
-| 雷海龙裁 | [水龙摆身与雷潮](../playable/assets/combos/videos/ultimate-leviathan-v7.webm) |
-| 熔日圣垒 | [盾片聚合与圣垒](../playable/assets/combos/videos/ultimate-bastion-v7.webm) |
-| 星泉复苏 | [生命树与莲泉](../playable/assets/combos/videos/ultimate-spring-v7.webm) |
-| 蚀月雷刃 | [暗月与双刃](../playable/assets/combos/videos/ultimate-eclipse-v7.webm) |
-| 冥风军势 | [魂门与军势](../playable/assets/combos/videos/ultimate-legion-v7.webm) |
+| 炎羽天陨 | [凤凰翼尾与冲击](media/combo-history/ultimate-phoenix-v7.webm) |
+| 雷海龙裁 | [水龙摆身与雷潮](media/combo-history/ultimate-leviathan-v7.webm) |
+| 熔日圣垒 | [盾片聚合与圣垒](media/combo-history/ultimate-bastion-v7.webm) |
+| 星泉复苏 | [生命树与莲泉](media/combo-history/ultimate-spring-v7.webm) |
+| 蚀月雷刃 | [暗月与双刃](media/combo-history/ultimate-eclipse-v7.webm) |
+| 冥风军势 | [魂门与军势](media/combo-history/ultimate-legion-v7.webm) |
 
 ## 可复现验证
 

@@ -2,6 +2,8 @@
   "name": "spirit-codex-playable",
   "private": true,
   "scripts": {
+    "test:unit": "node --test tests/playable/battle-clock-facing.unit.cjs tests/playable/battle-lab.unit.cjs tests/playable/skill-performance.unit.cjs tests/playable/spirit-codex-battle-motion.test.cjs",
+    "pretest:playable": "npm run test:unit",
     "test:playable": "playwright test",
     "test:playable:headed": "playwright test --headed"
   },

@@ -1,13 +1,13 @@
-const http = require('http');
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const { spawn } = require('child_process');
+const http = require('node:http');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { once } = require('node:events');
 
 const root = fs.realpathSync(path.resolve(__dirname, '..', '..'));
-const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const channel = process.env.SPIRIT_BROWSER || 'msedge';
 const serverPort = Number(process.env.EDGE_SMOKE_PORT || 4174);
-const debugPort = Number(process.env.EDGE_SMOKE_DEBUG_PORT || 9223);
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp'
@@ -16,70 +16,125 @@ let server;
 let browser;
 let profile;
 
-function request(url) {
-  return new Promise((resolve, reject) => http.get(url, response => {
-    let data = '';
-    response.on('data', chunk => data += chunk);
-    response.on('end', () => resolve(JSON.parse(data)));
-  }).on('error', reject));
+function executable() {
+  const names = {
+    msedge: ['Microsoft Edge', 'Microsoft/Edge/Application/msedge.exe', 'microsoft-edge', 'microsoft-edge-stable'],
+    chrome: ['Google Chrome', 'Google/Chrome/Application/chrome.exe', 'google-chrome', 'google-chrome-stable'],
+    chromium: ['Chromium', 'Chromium/Application/chrome.exe', 'chromium', 'chromium-browser'],
+  };
+  if (!Object.hasOwn(names, channel)) throw Error('Use SPIRIT_BROWSER=msedge, chrome or chromium');
+  const [app, win, ...linux] = names[channel];
+  const candidates = process.platform === 'darwin'
+    ? ['/Applications', path.join(os.homedir(), 'Applications')].map(dir => path.join(dir, app + '.app', 'Contents/MacOS', app))
+    : process.platform === 'win32'
+      ? [process.env['ProgramFiles(x86)'], process.env.ProgramFiles, process.env.LOCALAPPDATA]
+          .filter(dir => dir && path.isAbsolute(dir)).map(dir => path.join(dir, win))
+      : linux.map(name => path.join('/usr/bin', name));
+  for (const file of candidates) {
+    try {
+      fs.accessSync(file, fs.constants.X_OK);
+      if (fs.statSync(file).isFile()) return file;
+    } catch { /* Try the next standard installation for this same browser. */ }
+  }
+  throw Error('Browser not found: ' + channel + '. Select an installed browser with SPIRIT_BROWSER.');
 }
 
-async function waitFor(fn, timeout = 8000) {
-  const start = Date.now();
-  while (Date.now() - start < timeout) {
-    try { const result = await fn(); if (result) return result; } catch (_) {}
-    await new Promise(resolve => setTimeout(resolve, 100));
+// Chromium reads fd 3 and writes fd 4. Only this child holds the other ends.
+// DevTools messages are UTF-8 JSON separated by NUL, including unsolicited events.
+function devtools(child) {
+  const input = child.stdio[3], output = child.stdio[4];
+  let buffer = '', next = 0, failure;
+  const pending = new Map();
+  function stop(error) {
+    failure = error;
+    for (const finish of pending.values()) finish(error);
   }
-  throw new Error('Timed out waiting for browser');
+  child.on('error', stop);
+  child.once('exit', () => stop(Error('Browser exited before completing smoke test')));
+  input.on('error', stop);
+  output.on('error', stop);
+  output.on('end', () => stop(Error('Browser debug pipe closed')));
+  output.setEncoding('utf8');
+  output.on('data', chunk => {
+    buffer += chunk;
+    let end;
+    while ((end = buffer.indexOf('\0')) >= 0) {
+      const line = buffer.slice(0, end);
+      buffer = buffer.slice(end + 1);
+      let message;
+      try { message = JSON.parse(line); } catch { stop(Error('Malformed browser reply')); return; }
+      pending.get(message.id)?.(message.error && Error(message.error.message), message);
+    }
+  });
+  return (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+    if (failure) return reject(failure);
+    const id = ++next;
+    const timer = setTimeout(() => stop(Error('Browser command timed out: ' + method)), params.awaitPromise ? 75000 : 15000);
+    pending.set(id, (error, message) => {
+      clearTimeout(timer);
+      pending.delete(id);
+      if (error) reject(error); else resolve(message);
+    });
+    input.write(JSON.stringify({ id, method, params, sessionId }) + '\0');
+  });
 }
 
 async function main() {
-  profile = fs.mkdtempSync(path.join(os.tmpdir(), 'spirit-codex-edge-'));
+  if (process.env.EDGE_SMOKE_DEBUG_PORT) throw Error('Remove EDGE_SMOKE_DEBUG_PORT. Smoke tests use a private pipe.');
+  if (!Number.isInteger(serverPort) || serverPort < 0 || serverPort > 65535) throw Error('Invalid EDGE_SMOKE_PORT');
+  if (process.argv.length > 2 && (process.argv.length !== 3 || process.argv[2] !== '--check')) {
+    throw Error('Usage: node tests/playable/edge-smoke.js [--check]');
+  }
+  const file = executable();
+  if (process.argv[2] === '--check') {
+    console.log(JSON.stringify({ channel, executable: file, launched: false }));
+    return;
+  }
   server = http.createServer((req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); res.end('Method not allowed'); return; }
-    const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const file = path.resolve(root, '.' + pathname);
-    if ((file !== root && !file.startsWith(root + path.sep)) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
-    const realFile = fs.realpathSync(file);
-    if (realFile !== root && !realFile.startsWith(root + path.sep)) { res.writeHead(404); res.end(); return; }
-    res.writeHead(200, { 'Content-Type': types[path.extname(realFile)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    const missing = () => { res.writeHead(404); res.end(); };
+    let file;
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+      file = path.resolve(root, '.' + pathname);
+      if (!file.startsWith(path.join(root, 'playable') + path.sep) || fs.realpathSync(file) !== file || !fs.statSync(file).isFile()) return missing();
+    } catch { return missing(); }
+    res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     if (req.method === 'HEAD') { res.end(); return; }
-    fs.createReadStream(realFile).pipe(res);
-  }).listen(serverPort, '127.0.0.1');
-
-  browser = spawn(edge, [
+    fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
+  });
+  server.listen(serverPort, '127.0.0.1');
+  await once(server, 'listening');
+  const url = 'http://127.0.0.1:' + server.address().port + '/playable/spirit-codex.html';
+  profile = fs.mkdtempSync(path.join(os.tmpdir(), 'spirit-codex-edge-'));
+  browser = spawn(file, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-    `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`,
-    `http://127.0.0.1:${serverPort}/playable/spirit-codex.html`,
-  ], { stdio: 'ignore' });
-
-  const target = await waitFor(async () => {
-    const targets = await request(`http://127.0.0.1:${debugPort}/json`);
-    return targets.find(item => item.type === 'page' && item.url.includes('spirit-codex.html'));
-  });
-  const socket = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
-  let id = 0;
-  const pending = new Map();
-  socket.onmessage = event => {
-    const message = JSON.parse(event.data);
-    if (message.id && pending.has(message.id)) { pending.get(message.id)(message); pending.delete(message.id); }
-  };
-  const send = (method, params = {}) => new Promise(resolve => {
-    const current = ++id; pending.set(current, resolve); socket.send(JSON.stringify({ id: current, method, params }));
-  });
+    '--disable-sync', '--disable-extensions', '--disable-background-networking', '--use-mock-keychain',
+    '--remote-debugging-pipe', '--user-data-dir=' + profile, 'about:blank',
+  ], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  await once(browser, 'spawn');
+  const rpc = devtools(browser);
+  const { product } = (await rpc('Browser.getVersion')).result;
+  const { targetId } = (await rpc('Target.createTarget', { url: 'about:blank' })).result;
+  const { sessionId } = (await rpc('Target.attachToTarget', { targetId, flatten: true })).result;
+  const send = (method, params) => rpc(method, params, sessionId);
   await send('Runtime.enable');
-  await waitFor(async () => {
-    const result = await send('Runtime.evaluate', { expression: 'document.readyState !== "loading" && !!window.SC' });
-    return result.result.result.value;
-  });
+  const { errorText } = (await send('Page.navigate', { url })).result;
+  if (errorText) throw Error(errorText);
+  const deadline = Date.now() + 10000;
+  while (true) {
+    const response = await send('Runtime.evaluate', { expression: 'document.readyState !== "loading" && !!window.SC' });
+    if (response.result.result.value) break;
+    if (Date.now() >= deadline) throw Error('Game did not become ready in ' + channel);
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
   await send('Runtime.evaluate', { expression: `(() => {
     const speed=24, realNow=performance.now.bind(performance), start=realNow();
     const nativeSetTimeout=window.setTimeout.bind(window);
     performance.now=()=>start+(realNow()-start)*speed;
     window.setTimeout=(callback,delay,...args)=>nativeSetTimeout(callback,(Number(delay)||0)/speed,...args);
   })()` });
-  console.log('[edge-smoke] browser ready');
+  console.log('[' + channel + '-smoke] browser ready');
   const expression = `(async () => {
     const out = {};
     out.autoDefault=SC.autoBattle&&document.querySelector('#auto-battle-btn').textContent==='自动：开';
@@ -124,12 +179,13 @@ async function main() {
     return out;
   })()`;
   const evaluated = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-  console.log('[edge-smoke] navigation and art checks complete');
+  console.log('[' + channel + '-smoke] navigation and art checks complete');
   const remote = evaluated.result.result;
   if (remote.exceptionDetails || remote.subtype === 'error' || !remote.value) {
     throw new Error('Browser evaluation failed: ' + JSON.stringify(evaluated.result));
   }
   const result = remote.value;
+  result.browser = { channel, product };
   const failures = [];
   if (!result.valid || result.cards !== 12 || result.requiredArt !== 49 || !result.manifestPaths) failures.push('data, art manifest, or roster validation failed');
   if(!result.autoDefault)failures.push('auto battle default failed');
@@ -163,7 +219,7 @@ async function main() {
     }
     return {phase:SC.state.phase,wave:SC.state.wave,turn:SC.state.turn,kills:SC.state.kills,actions,stagnant,negativeHp:[...SC.state.allies,...SC.state.enemies].some(u=>u.curHp<0)};
   })()`, returnByValue: true, awaitPromise: true });
-  console.log('[edge-smoke] automated battle complete');
+  console.log('[' + channel + '-smoke] automated battle complete');
   result.longRun=longRun.result.result.value;
   if(result.longRun.phase!=='done'||result.longRun.negativeHp||result.longRun.stagnant>500)failures.push('automated full battle failed');
   const viewportChecks=[];
@@ -184,18 +240,27 @@ async function main() {
     })()`,returnByValue:true,awaitPromise:true});
     viewportChecks.push(layoutEval.result.result.value);
   }
-  console.log('[edge-smoke] viewport checks complete');
+  console.log('[' + channel + '-smoke] viewport checks complete');
   result.viewports=viewportChecks;
   if(viewportChecks.some(v=>v.canvasHeight<150||v.uiBottom>v.height+1||!v.actionsInside||!v.actionsSeparate||v.overflow))failures.push('responsive battle layout failed');
   console.log(JSON.stringify(result, null, 2));
-  socket.close();
   if (failures.length) throw new Error(failures.join('; '));
 }
 
-main().catch(error => { console.error(error.stack || error); process.exitCode = 1; }).finally(() => {
-  if (browser) browser.kill();
-  if (server) server.close();
-  if (profile && path.dirname(path.resolve(profile)) === path.resolve(os.tmpdir()) && path.basename(profile).startsWith('spirit-codex-edge-')) {
-    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (_) {}
+async function cleanup() {
+  if (server?.listening) {
+    server.close();
+    server.closeAllConnections();
   }
-});
+  if (browser?.pid && browser.exitCode === null && browser.signalCode === null) {
+    const exited = once(browser, 'exit');
+    browser.kill();
+    const force = setTimeout(() => browser.kill('SIGKILL'), 3000);
+    try { await exited; } finally { clearTimeout(force); }
+  }
+  if (profile && path.dirname(path.resolve(profile)) === path.resolve(os.tmpdir()) && path.basename(profile).startsWith('spirit-codex-edge-')) {
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 4 });
+  }
+}
+
+main().finally(cleanup).catch(error => { console.error(error.message); process.exitCode = 1; });

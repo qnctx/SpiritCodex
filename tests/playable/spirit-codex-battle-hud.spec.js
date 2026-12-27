@@ -59,7 +59,28 @@ test('report tabs give readable named order, vitals and six records without over
   const paused=await frame(page);await expect(page.locator('#turn-order .turn-order-name')).toHaveCount(7);await expect(page.locator('#turn-order .on')).toContainText('当前');
   await page.locator('#battle-report-tab-intel').focus();await page.keyboard.press('ArrowRight');await expect(page.locator('#battle-report-tab-team')).toBeFocused();await expect(page.locator('#battle-team-details')).toBeVisible();await expect(page.locator('#team-status .member-vitals').first()).toContainText('生命');
   await page.keyboard.press('End');await expect(page.locator('#battle-log-details')).toBeVisible();await expect(page.locator('#log b')).toHaveCount(6);await expect(page.locator('#log b').first()).toHaveText('测试记录 2');
-  for(const tab of ['intel','team','log']){await page.locator('#battle-report-tab-'+tab).click();const sizes=await page.evaluate(()=>[document.getElementById('battle-report-modal'),document.querySelector('.battle-report-body'),...document.querySelectorAll('[data-report-panel]:not([hidden]) *')].filter(n=>n.clientWidth).map(n=>({name:n.className||n.id,w:n.clientWidth,s:n.scrollWidth})));sizes.forEach(n=>expect(n.s,n.name).toBeLessThanOrEqual(n.w+1));}
+  for(const tab of ['intel','team','log']){
+    await page.locator('#battle-report-tab-'+tab).click();
+    const sizes=await page.evaluate(()=>[
+      document.getElementById('battle-report-modal'),document.querySelector('.battle-report-body'),
+      ...document.querySelectorAll('[data-report-panel]:not([hidden]) *'),
+    ].filter(n=>n.clientWidth).map(n=>{
+      // Portraits deliberately magnify a full-body image inside a clipped face
+      // frame. Check that crop and its container separately from text overflow.
+      const image=n.matches('.art-stack.character-portrait')&&n.querySelector('img[data-art]');
+      if(image){
+        const box=n.getBoundingClientRect(),art=image.getBoundingClientRect();
+        const faceX=art.left+art.width*Number(n.style.getPropertyValue('--portrait-x'));
+        const faceY=art.top+art.height*Number(n.style.getPropertyValue('--portrait-y'));
+        return {name:n.className,crop:getComputedStyle(n).overflowX,inside:faceX>=box.left&&faceX<=box.right&&faceY>=box.top&&faceY<=box.bottom};
+      }
+      return {name:n.className||n.id,w:n.clientWidth,s:n.scrollWidth};
+    }));
+    for(const n of sizes){
+      if(n.crop){expect(n.crop,n.name).toMatch(/^(hidden|clip)$/);expect(n.inside,n.name).toBe(true);}
+      else expect(n.s,n.name).toBeLessThanOrEqual(n.w+1);
+    }
+  }
   expect((await frame(page)).units).toEqual(paused.units);expect(errors).toEqual([]);
 });
 test('rapid close and reopen retains pause ownership; leaving battle clears the modal and cannot stall the next battle',async({page})=>{

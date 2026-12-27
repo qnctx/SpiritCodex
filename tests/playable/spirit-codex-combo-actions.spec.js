@@ -294,11 +294,28 @@ test.describe('Character actions and anchored combination trajectories', () => {
     expect(facing).toEqual([1, original.width <= 700 ? 1 : -1]);
     // Exercise an actual wheel event, then choose a nonzero content offset independent of platform wheel amount.
     const arena = page.locator('#combo-cinematic .combo-combat-arena');
-    await arena.hover(); await page.mouse.wheel(0, 130);
-    await arena.evaluate(element => { element.scrollTop = Math.min(140, element.scrollHeight - element.clientHeight); });
-    await page.clock.fastForward(32);
+    await arena.hover();
+    // The wheel is dispatched by the compositor, outside Playwright's paused
+    // clock. Wait for the native scroll to finish before sampling a game frame.
+    const wheel = await arena.evaluate(element => {
+      const range = element.scrollHeight - element.clientHeight;
+      const moves = range > 0 && /auto|scroll/.test(getComputedStyle(element).overflowY);
+      if (moves) {
+        element.dataset.scrollSettled = 'false';
+        element.addEventListener('scrollend', () => { element.dataset.scrollSettled = 'true'; }, { once: true });
+      }
+      return { moves, delta: element.scrollTop > range / 2 ? -130 : 130 };
+    });
+    await page.mouse.wheel(0, wheel.delta);
     await expect(page.locator('#combo-cinematic')).toHaveAttribute('data-camera-manual', 'true');
-    const manualOffset = await arena.evaluate(element => element.scrollTop);
+    if (wheel.moves) await expect(arena).toHaveAttribute('data-scroll-settled', 'true');
+    const manualOffset = await arena.evaluate(element => {
+      element.scrollTop = Math.min(140, element.scrollHeight - element.clientHeight);
+      return element.scrollTop;
+    });
+    if (wheel.moves) expect(manualOffset).toBeGreaterThan(0);
+    await page.clock.fastForward(32);
+    expect(await arena.evaluate(element => element.scrollTop)).toBe(manualOffset);
     assertReleaseAlignment(await readStageGeometry(page));
     await page.clock.fastForward(200);
     expect(await arena.evaluate(element => element.scrollTop)).toBe(manualOffset);
